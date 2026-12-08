@@ -47,7 +47,7 @@ export const blocSteps = [
     items: [
       'Autant de visuels testés que nécessaire',
       'Réglages chaque semaine',
-      'Premières demandes exclusives',
+      'Volume de demandes en hausse',
       'Premiers chantiers signés',
     ],
     goal: 'transformer les premiers résultats en rythme stable.',
@@ -117,7 +117,7 @@ export const journey = [
 export const faq = [
   {
     q: 'Est-ce que ça fonctionne pour mon métier ?',
-    a: 'Oui, si vous êtes une PME du bâtiment ou de l’habitat (couverture, menuiserie, piscine, rénovation globale...) de plus de 4 salariés. C’est ma seule spécialité : je connais vos marges, vos contraintes et la réalité de vos chantiers, contrairement aux agences généralistes.',
+    a: 'Oui, si vous êtes une PME du bâtiment ou de l’habitat (couverture, menuiserie, piscine, rénovation globale…) de plus de 4 salariés. C’est ma seule spécialité : je connais vos marges, vos contraintes et la réalité de vos chantiers, contrairement aux agences généralistes.',
   },
   {
     q: 'En combien de temps vais-je voir les premières demandes ?',
@@ -129,7 +129,7 @@ export const faq = [
   },
   {
     q: 'Comment se passe la facturation ?',
-    a: 'Deux lignes séparées, aucune commission cachée. Votre budget publicitaire est versé directement à Meta ou Google, jamais par mon intermédiaire. Ma prestation est un honoraire fixe mensuel, dont le montant dépend de votre zone et du volume visé. On le fixe ensemble pendant le diagnostic.',
+    a: 'Deux lignes séparées, aucune commission cachée. Votre budget publicitaire est versé directement à Meta ou Google, jamais par mon intermédiaire. Ma prestation est un forfait mensuel fixe, dont le montant dépend de votre zone et du volume visé. On le fixe ensemble pendant le diagnostic.',
   },
   {
     q: 'Vous gérez tout, qu’est-ce qu’il me reste à faire ?',
@@ -144,3 +144,12 @@ export const faq = [
     a: 'Trois raisons : je ne travaille que dans le bâtiment et l’habitat, vos demandes ne sont jamais revendues à un concurrent, et je m’occupe de tout de A à Z sans vous faire perdre une heure sur la technique.',
   },
 ].map((f) => ({ q: fr(f.q), a: fr(f.a) }))
+
+// What the 20 minutes cover: Charles's own words, from his « Diagnostic offert » calendar on GoHighLevel.
+export const diagnosticAgenda = [
+  { label: 'Votre situation', text: 'd’où viennent vos demandes de devis aujourd’hui (bouche-à-oreille, plateformes, pub).' },
+  { label: 'Votre zone et vos chantiers', text: 'le type de travaux que vous voulez, là où vous voulez les faire.' },
+  { label: 'Le coût', text: 'ce que coûterait une demande de devis dans votre secteur.' },
+  { label: 'Le système', text: 'comment chaque demande arrive directement sur le téléphone de votre commercial.' },
+  { label: 'Feuille de route offerte', text: 'un plan d’action clair, même si on ne travaille pas ensemble.' },
+].map((a) => ({ label: a.label, text: fr(a.text) }))

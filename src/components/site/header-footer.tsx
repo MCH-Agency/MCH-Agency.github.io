@@ -9,7 +9,7 @@ export function SiteHeader({ showCta = true }: { showCta?: boolean }) {
     <header className="sticky top-0 z-50 border-b border-dashed border-rail bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
       <div className="mx-2 flex max-w-6xl items-center justify-between gap-3 border-x border-dashed border-rail px-3 py-2 md:mx-4 md:px-4 lg:mx-12 lg:px-8 xl:mx-auto">
         <Link to="/" className="-ml-2 flex min-h-11 shrink-0 items-center outline-none focus-visible:ring-3 focus-visible:ring-ring" aria-label="MCH-Agency, accueil">
-          <img src="/logo-mch.webp" width={600} height={300} alt="MCH-Agency" className="h-9 w-auto min-[360px]:h-11 md:h-12" />
+          <img src="/logo-mch-320.webp" width={320} height={160} alt="MCH-Agency" className="h-9 w-auto min-[360px]:h-11 md:h-12" />
         </Link>
         {showCta && <CtaButton size="sm" />}
       </div>
@@ -29,7 +29,7 @@ export function SiteFooter() {
       <div className="mx-2 max-w-6xl border-x border-dashed border-rail px-4 py-12 md:mx-4 lg:mx-12 lg:px-8 xl:mx-auto">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
-            <img src="/logo-mch.webp" width={600} height={300} alt="MCH-Agency" loading="lazy" className="-ml-2 h-12 w-auto" />
+            <img src="/logo-mch-320.webp" width={320} height={160} alt="MCH-Agency" loading="lazy" className="-ml-2 h-12 w-auto" />
             <p className="mt-3 text-sm leading-6 text-muted-foreground">Demandes de devis exclusives, bâtiment et&nbsp;habitat.</p>
           </div>
 

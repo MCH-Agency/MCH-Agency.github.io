@@ -9,6 +9,7 @@ export const Route = createFileRoute('/mentions-legales')({
     meta: [
       { title: 'Mentions légales · MCH-Agency' },
       { name: 'description', content: 'Mentions légales du site MCH-Agency : éditeur, hébergement, propriété intellectuelle.' },
+      { property: 'og:description', content: 'Mentions légales du site MCH-Agency : éditeur, hébergement, propriété intellectuelle.' },
       { property: 'og:title', content: 'Mentions légales · MCH-Agency' },
       { property: 'og:url', content: `${SITE.url}/mentions-legales` },
     ],

@@ -8,7 +8,9 @@ export const SITE = {
   description:
     '30 à 45 demandes de devis exclusives par mois pour les entreprises du bâtiment et de l’habitat. Système en place en 14 jours. Diagnostic offert de 20 minutes.',
   cta: 'Réserver mon diagnostic offert',
-  ghlFormId: '7J58c1whmhlmt0ykCvHS',
+  // GoHighLevel calendar « Diagnostic offert » (20 min), the same one as on mch-agency.com.
+  // The visitor picks a slot, then fills the form 7J58c1whmhlmt0ykCvHS attached to it.
+  ghlCalendarId: 'FCFWmROaOw7ZQFubFEb6',
   googleReviewsUrl: 'https://share.google/8h1pHP639eH7l2G0h',
   socials: {
     instagram: 'https://www.instagram.com/charles.michelesi',

@@ -13,7 +13,7 @@ import {
 import { CtaButton, Eyebrow, Section, SectionHead } from './shell'
 import { WhatsappProof } from './whatsapp-phone'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { blocSteps, faq, forYou, journey, notForYou, problems, reviews } from '@/content/home'
+import { blocSteps, diagnosticAgenda, faq, forYou, journey, notForYou, problems, reviews } from '@/content/home'
 import { SITE } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -24,7 +24,7 @@ export function HeroTitle({ className }: { className?: string }) {
     <h1
       id="hero-title"
       className={cn(
-        'max-w-[17ch] text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl lg:leading-[1.05]',
+        'max-w-[11.75em] text-[2.5rem] leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl lg:leading-[1.05]',
         className,
       )}
     >
@@ -49,7 +49,7 @@ export function HeroTitle({ className }: { className?: string }) {
 
 export function HeroSubtitle({ className }: { className?: string }) {
   return (
-    <p className={cn('max-w-[40ch] text-lg leading-8 font-light text-muted-foreground md:text-xl lg:text-2xl lg:leading-9', className)}>
+    <p className={cn('max-w-[24.7em] text-lg leading-8 text-muted-foreground md:text-xl lg:text-2xl lg:leading-9', className)}>
       Système en place en 14&nbsp;jours.
       <br className="max-sm:hidden" /> Vous ne touchez à&nbsp;rien.
     </p>
@@ -58,7 +58,7 @@ export function HeroSubtitle({ className }: { className?: string }) {
 
 export function HeroFinePrint({ className }: { className?: string }) {
   return (
-    <p className={cn('max-w-[46ch] text-sm leading-6 text-subtle', className)}>
+    <p className={cn('max-w-[29em] text-sm leading-6 text-subtle', className)}>
       Pour les entreprises du bâtiment et de l’habitat de plus de 4&nbsp;salariés. 20&nbsp;minutes, sans engagement.
     </p>
   )
@@ -272,7 +272,15 @@ export function Reviews() {
 export function About() {
   return (
     <Section labelledBy="qui-title" className="py-20 lg:py-28">
-      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <figure data-slot="card" className="w-full max-w-sm bg-card ring-1 ring-foreground/10 lg:max-w-none">
+          <img src="/charles.webp" width={800} height={800} loading="lazy" decoding="async" alt="Portrait de Charles Michelesi" className="aspect-square w-full object-cover" />
+          <figcaption data-slot="card-footer" className="border-t border-border bg-muted/50 px-5 py-4">
+            <p className="text-base font-semibold">Charles Michelesi</p>
+            <p className="text-sm text-muted-foreground">Fondateur, basé près de Lille</p>
+          </figcaption>
+        </figure>
+
         <div className="flex flex-col items-start">
           <Eyebrow>Qui est derrière</Eyebrow>
           <h2 id="qui-title" className="mt-4 max-w-[18ch] text-4xl leading-[1.05] font-extrabold tracking-tight text-balance lg:text-5xl">
@@ -302,14 +310,6 @@ export function About() {
             ))}
           </dl>
         </div>
-
-        <figure data-slot="card" className="mx-auto w-full max-w-md bg-card ring-1 ring-foreground/10 lg:order-first lg:max-w-none">
-          <img src="/charles.webp" width={800} height={800} loading="lazy" decoding="async" alt="Portrait de Charles Michelesi" className="aspect-square w-full object-cover" />
-          <figcaption data-slot="card-footer" className="border-t border-border bg-muted/50 px-5 py-4">
-            <p className="text-base font-semibold">Charles Michelesi</p>
-            <p className="text-sm text-muted-foreground">Fondateur, basé près de Lille</p>
-          </figcaption>
-        </figure>
       </div>
     </Section>
   )
@@ -372,13 +372,13 @@ export function Faq() {
   )
 }
 
-/* 9. Booking (GoHighLevel form) ------------------------------------------ */
+/* 9. Booking (GoHighLevel calendar) -------------------------------------- */
 
-function GhlForm() {
+function GhlBooking() {
   const ref = useRef<HTMLDivElement>(null)
   const [show, setShow] = useState(false)
 
-  // Load the form only when the visitor gets close to it: the page stays fast.
+  // Load the calendar only when the visitor gets close to it: the page stays fast.
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -404,6 +404,7 @@ function GhlForm() {
     }
   }, [])
 
+  // GoHighLevel's script sizes the calendar to its content at each step (day, time, details).
   useEffect(() => {
     if (!show || document.querySelector('script[data-ghl-embed]')) return
     const s = document.createElement('script')
@@ -417,24 +418,14 @@ function GhlForm() {
     <div ref={ref} className="min-h-[760px] bg-white">
       {show ? (
         <iframe
-          src={`https://api.leadconnectorhq.com/widget/form/${SITE.ghlFormId}`}
-          id={`inline-${SITE.ghlFormId}`}
-          title="Réserver mon diagnostic offert"
-          className="block min-h-[760px] w-full border-0"
-          data-layout="{'id':'INLINE'}"
-          data-trigger-type="alwaysShow"
-          data-trigger-value=""
-          data-activation-type="alwaysActivated"
-          data-activation-value=""
-          data-deactivation-type="neverDeactivate"
-          data-deactivation-value=""
-          data-form-name="Diagnostic MCH-Agency"
-          data-height="760"
-          data-layout-iframe-id={`inline-${SITE.ghlFormId}`}
-          data-form-id={SITE.ghlFormId}
+          src={`https://api.leadconnectorhq.com/widget/booking/${SITE.ghlCalendarId}`}
+          id={`${SITE.ghlCalendarId}_booking`}
+          title="Calendrier : réserver mon diagnostic offert"
+          scrolling="no"
+          className="block min-h-[760px] w-full overflow-hidden border-0"
         />
       ) : (
-        <p className="grid min-h-[760px] place-items-center p-6 text-sm text-neutral-600">Chargement du formulaire…</p>
+        <p className="grid min-h-[760px] place-items-center p-6 text-sm text-neutral-600">Chargement du calendrier…</p>
       )}
     </div>
   )
@@ -449,13 +440,24 @@ export function Booking() {
           <h2 id="reserver-title" className="max-w-[16ch] text-4xl leading-[1.05] font-extrabold tracking-tight text-balance lg:text-5xl">
             Réservez votre diagnostic&nbsp;offert.
           </h2>
-          <p className="max-w-[44ch] text-lg leading-8 font-light text-muted-foreground">
-            20&nbsp;minutes, sans engagement. On regarde votre situation et ce que le système peut changer pour votre&nbsp;entreprise.
+          <p className="max-w-[44ch] text-lg leading-8 text-muted-foreground">
+            Choisissez un créneau de 20&nbsp;minutes, sans engagement. Pendant l’appel, on&nbsp;regarde&nbsp;:
           </p>
+          <ul className="mt-2 max-w-[52ch] space-y-3">
+            {diagnosticAgenda.map((a) => (
+              <li key={a.label} className="flex gap-3 text-base leading-7 text-pretty text-muted-foreground">
+                <CheckIcon className="mt-1 size-5 shrink-0 text-yes" weight="bold" aria-hidden="true" />
+                <span>
+                  <span className="font-semibold text-foreground">{a.label}</span>&nbsp;: {a.text}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div data-slot="card" className="overflow-hidden ring-1 ring-foreground/10">
-          <GhlForm />
+        {/* On phones the calendar takes the full screen width (it needs about 310px, the column leaves 270px on a 320px screen). */}
+        <div data-slot="card" className="-mx-[25px] overflow-hidden ring-1 ring-foreground/10 md:mx-0">
+          <GhlBooking />
         </div>
       </div>
     </Section>

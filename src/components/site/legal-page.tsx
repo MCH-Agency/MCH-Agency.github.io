@@ -54,7 +54,7 @@ export function LegalPageView({ page }: { page: LegalPage }) {
             <h1 id="legal-title" className="mt-4 text-4xl leading-[1.05] font-extrabold tracking-tight text-balance lg:text-5xl">
               {page.title}
             </h1>
-            <p className="mt-6 text-lg leading-8 font-light text-muted-foreground">{fr(page.intro)}</p>
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">{fr(page.intro)}</p>
 
             <div className="mt-12 space-y-12">
               {page.sections.map((s) => (

@@ -8,7 +8,7 @@ export const Route = createFileRoute('/')({
   head: () => ({
     links: [
       { rel: 'canonical', href: `${SITE.url}/` },
-      { rel: 'preload', href: '/logo-mch.webp', as: 'image' },
+      { rel: 'preload', href: '/logo-mch-320.webp', as: 'image' },
     ],
     meta: [{ property: 'og:url', content: `${SITE.url}/` }],
   }),
