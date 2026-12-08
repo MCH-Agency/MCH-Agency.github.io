@@ -291,17 +291,14 @@ export function About() {
               Pas de commercial qui vous vend le projet puis disparaît, pas de chef de projet junior qui découvre votre métier. C’est moi qui fais votre
               diagnostic, moi qui monte vos campagnes, moi qui les ajuste chaque semaine.
             </p>
-            <p>
-              Une campagne qui ralentit, je m’en occupe le jour même, pas au bilan de fin de mois. C’est un réflexe de pompier volontaire, ce que je suis
-              depuis 2013&nbsp;: quand ça sonne, on&nbsp;y&nbsp;va.
-            </p>
+            <p>Une campagne qui ralentit, je m’en occupe le jour même, pas au bilan de fin de&nbsp;mois.</p>
           </div>
 
-          <dl className="mt-10 grid w-full gap-px border border-border bg-border sm:grid-cols-[1fr_1fr_1.5fr]">
+          <dl className="mt-10 grid w-full gap-px border border-border bg-border sm:grid-cols-3">
             {[
               ['10', 'clients maximum'],
               ['100 %', 'bâtiment et habitat'],
-              ['Depuis 2013', 'pompier volontaire'],
+              ['1', 'interlocuteur, de A à Z'],
             ].map(([value, label]) => (
               <div key={label} className="flex flex-col gap-1 bg-background p-5">
                 <dt className="order-2 text-sm text-muted-foreground">{label}</dt>
