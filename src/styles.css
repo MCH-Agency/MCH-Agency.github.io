@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter/wght.css";
+
+/* Style: codeline, in MCH colors. Charcoal canvas, dashed rails, square shapes,
+   one red reserved for the main button. Dark only. */
+:root {
+  --radius: 0rem;
+
+  --background: #171717;
+  --foreground: #e5e5e5;
+  --card: #262626;
+  --card-foreground: #e5e5e5;
+  --popover: #262626;
+  --popover-foreground: #e5e5e5;
+  --muted: #1f1f1f;
+  --muted-foreground: #a3a3a3;
+  --subtle: #8a8a8a;
+  --accent: #262626;
+  --accent-foreground: #e5e5e5;
+  --secondary: #262626;
+  --secondary-foreground: #e5e5e5;
+  --border: #404040;
+  --input: #404040;
+  --rail: rgb(229 229 229 / 0.2);
+
+  /* MCH red. #D62839 keeps white text readable (AA); the brand red #E63946 stays for marks. */
+  --primary: #d62839;
+  --primary-foreground: #ffffff;
+  --brand: #e63946;
+  --ring: rgb(230 57 70 / 0.6);
+  --destructive: #ef4444;
+
+  /* Verdict pair (for / not for) */
+  --yes: #22c55e;
+  --yes-foreground: #bbf7d0;
+  --no: #ef4444;
+  --no-foreground: #fecaca;
+
+  /* WhatsApp mockup: a real object, not the brand palette */
+  --wa-chat: #0c0c0c;
+  --wa-bubble: #144d37;
+  --wa-text: #e9edef;
+  --wa-meta: #9bbcae;
+  --wa-link: #21c063;
+  --wa-tick: #53bdeb;
+  --wa-chip: #1f2121;
+  --wa-bar: #1b1b1b;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-rail: var(--rail);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-yes: var(--yes);
+  --color-yes-foreground: var(--yes-foreground);
+  --color-no: var(--no);
+  --color-no-foreground: var(--no-foreground);
+  --color-wa-chat: var(--wa-chat);
+  --color-wa-bubble: var(--wa-bubble);
+  --color-wa-text: var(--wa-text);
+  --color-wa-meta: var(--wa-meta);
+  --color-wa-link: var(--wa-link);
+  --color-wa-tick: var(--wa-tick);
+  --color-wa-chip: var(--wa-chip);
+  --color-wa-bar: var(--wa-bar);
+
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+
+  --animate-shimmer: shimmer 3.2s ease-in-out infinite;
+  --animate-arrive: arrive 460ms cubic-bezier(0.2, 0.8, 0.2, 1) 650ms both;
+
+  @keyframes shimmer {
+    0%,
+    40% {
+      transform: translateX(-120%);
+    }
+    100% {
+      transform: translateX(120%);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply scroll-smooth bg-background;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply min-h-dvh overflow-x-clip bg-background font-sans text-foreground antialiased;
+  }
+  ::selection {
+    @apply bg-brand/40 text-white;
+  }
+}
