@@ -1,5 +1,6 @@
 // Legal pages, taken from mch-agency.com (version of 7 August 2026).
-// Only the hosting changed: the site is now served by Cloudflare, the form and CRM stay on GoHighLevel.
+// Only the hosting changed: the site is now served by GitHub Pages (GitHub, Inc.), the form and CRM stay on GoHighLevel.
+// GitHub publishes no phone number for GitHub, Inc., so the hosting block gives its postal address only.
 
 export type LegalBlock = string | { table: Array<[string, string]>; head: [string, string] } | { list: string[] }
 export type LegalSection = { title: string; blocks: LegalBlock[] }
@@ -43,7 +44,7 @@ export const mentionsLegales: LegalPage = {
       title: '3. Hébergement',
       blocks: [
         'Le site est hébergé par :',
-        { list: ['Cloudflare, Inc.', '101 Townsend Street', 'San Francisco, CA 94107', 'États-Unis'] },
+        { list: ['GitHub, Inc. (service GitHub Pages)', '88 Colin P. Kelly Jr. Street', 'San Francisco, CA 94107', 'États-Unis'] },
         'Le formulaire de prise de rendez-vous et l’outil de gestion de la relation client sont hébergés par LeadConnector LLC (GoHighLevel), 400 E Royal Pkwy, Suite 290, Irving, TX 75039, États-Unis.',
       ],
     },
@@ -137,7 +138,7 @@ export const politiqueConfidentialite: LegalPage = {
         'Les données sont destinées à Charles Michelesi (EI) et, le cas échéant, aux sous-traitants intervenant dans le cadre de la fourniture des services :',
         {
           list: [
-            'Cloudflare, Inc., hébergement du site (États-Unis)',
+            'GitHub, Inc. (GitHub Pages), hébergement du site et enregistrement des adresses IP des visiteurs à des fins de sécurité (États-Unis)',
             'LeadConnector LLC (GoHighLevel), hébergement du formulaire et de l’outil de gestion de la relation client (États-Unis)',
             'Meta Platforms Ireland Ltd., diffusion et mesure des campagnes publicitaires',
             'Google Ireland Ltd., diffusion et mesure des campagnes publicitaires, mesure d’audience',
@@ -149,7 +150,7 @@ export const politiqueConfidentialite: LegalPage = {
     {
       title: '5. Transferts hors Union européenne',
       blocks: [
-        'L’hébergement du site et des données est assuré par des sociétés établies aux États-Unis (Cloudflare, Inc. et LeadConnector LLC). Ces transferts hors de l’Espace économique européen sont encadrés par :',
+        'L’hébergement du site et des données est assuré par des sociétés établies aux États-Unis (GitHub, Inc. et LeadConnector LLC). Ces transferts hors de l’Espace économique européen sont encadrés par :',
         {
           list: [
             'la décision d’adéquation de la Commission européenne du 10 juillet 2023 relative au EU-U.S. Data Privacy Framework, lorsque le prestataire y est certifié ; et/ou',
